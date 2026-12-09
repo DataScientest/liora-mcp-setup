@@ -9,7 +9,11 @@ Aujourd'hui, un seul outil : **`liora-db`**, l'entrepôt de données de Nexus en
 ### Une fois pour toute l'équipe (référent ou admin de la passerelle)
 
 1. **Page interne « Liora MCP ».** Créer une page interne (Notion ou Drive, non publique) qui donne deux valeurs : l'adresse de la passerelle et le nom du serveur MCP sur la passerelle. Le setup les demande au premier lancement. Ce repo étant public, il ne les contient pas.
-2. **Droits sur la passerelle.** Les droits d'une clé sont l'intersection de la clé **et** de l'équipe. L'équipe de chaque utilisateur doit donc autoriser le serveur MCP et ses outils.
+2. **Un compte par personne.** L'admin crée dans l'interface de la passerelle (`/ui`) un compte avec identifiant et mot de passe pour chaque personne.
+3. **Droits sur la passerelle.** Les droits d'une clé sont l'intersection de la clé **et** de l'équipe. L'équipe de chaque utilisateur doit donc autoriser le serveur MCP et ses outils.
+4. **Clés personnelles autorisées.** La création de clés personnelles ne doit pas être réservée aux admins (réglage `key_generation_settings` de la passerelle).
+
+Le détail côté passerelle est dans le README du dépôt interne de la passerelle, section « Onboarding MCP de l'équipe ».
 
 ### Pour chaque personne
 
@@ -69,9 +73,9 @@ Pour vérifier une installation sans rien changer, demande à Claude : « vérif
 
 ## Évolutions
 
-- **Login sans clic.** La CLI LiteLLM (`lite login`) permettrait de se connecter d'un clic dans le navigateur et de générer la clé automatiquement, sans passer par l'interface. Il faut que la passerelle expose le login CLI (`/.well-known/litellm-cli-auth`, PKCE). Le setup détecte déjà si c'est le cas. Ce chemin sera ajouté dès qu'il pourra être testé.
+- **Pas de `lite login` ni de SSO.** Le login par la CLI LiteLLM (`lite login`) ne se termine que par le SSO, et la version gratuite de LiteLLM limite le SSO à 5 utilisateurs. Le setup reste donc sur une clé créée dans l'interface avec identifiant et mot de passe : ce chemin est gratuit et suffit.
 - **Plusieurs serveurs.** Le fichier de config accepte une liste de serveurs. Pour l'instant, le setup configure le premier.
 
 ### Message pour l'admin de la passerelle
 
-> Bonjour, pour simplifier l'onboarding de l'équipe pédagogique sur la passerelle, est-ce que tu pourrais activer le login par la CLI LiteLLM (`lite login` en PKCE, endpoint `/.well-known/litellm-cli-auth`, et `EXPERIMENTAL_UI_LOGIN` si nécessaire) ? Idéalement avec le SSO Google. Chacun pourrait alors se connecter d'un clic et obtenir sa clé MCP sans passer par l'interface. Merci !
+> Bonjour, pour connecter l'équipe pédagogique au MCP de la passerelle avec liora-mcp-setup, peux-tu : (1) créer un compte (identifiant et mot de passe) dans `/ui` pour chaque personne, (2) rattacher ces comptes à une équipe qui autorise le serveur MCP et ses outils, (3) laisser la création de clés personnelles ouverte aux utilisateurs, et (4) remplir la page interne « Liora MCP » (adresse de la passerelle et nom du serveur) ? Merci !

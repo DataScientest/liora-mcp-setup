@@ -184,10 +184,6 @@ def main() -> None:
     say("Passerelle joignable")
 
     step("Clé d'accès")
-    cli_auth, _ = http_get(f"{gateway}/.well-known/litellm-cli-auth", timeout=10)
-    if cli_auth == 200:
-        say("La passerelle propose le login par la CLI : ce chemin n'est pas encore pris en charge "
-            "par ce setup (voir README, « Évolutions »). Passage par l'interface.")
     say("Ouverture de la page des clés. Crée une clé (« + Create New Key ») avec les réglages "
         "indiqués dans le README, puis copie-la.")
     webbrowser.open(f"{gateway}/ui/api-keys")
