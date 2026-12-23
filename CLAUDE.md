@@ -1,10 +1,10 @@
 # liora-mcp-setup
 
-Ce repo installe et connecte à Claude Code les serveurs MCP de la passerelle LiteLLM de Liora (aujourd'hui : `liora-db`, l'entrepôt de données Nexus en lecture seule). Il s'adresse à des personnes non techniques : elles ouvrent le repo et disent « installe LiteLLM et le MCP ».
+Ce repo installe et connecte à Claude Code les serveurs MCP de la passerelle LiteLLM de Liora (aujourd'hui : `liora-db`, l'entrepôt de données Nexus en lecture seule) et installe les skills officiels. Il s'adresse à des personnes non techniques : elles ouvrent le repo et disent « installe LiteLLM et le MCP ».
 
 ## Quand l'utilisateur demande d'installer, de connecter ou de réparer le MCP
 
-Utilise le skill `liora-mcp-setup` (`.claude/skills/liora-mcp-setup/SKILL.md`). Il lance `uv run scripts/setup.py`, qui fait tout le travail avec des fenêtres de saisie, sur macOS, Windows et Linux.
+Utilise le skill `liora-mcp-setup` (`.claude/skills/liora-mcp-setup/SKILL.md`). Il lance `uv run scripts/setup.py`, qui fait tout le travail avec des fenêtres de saisie, sur macOS, Windows et Linux. Pour installer ou mettre à jour les skills, le même skill lance `uv run scripts/install_skills.py`.
 
 ## Règles du repo
 

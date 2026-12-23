@@ -33,6 +33,11 @@ from pathlib import Path
 
 CONFIG_FILE = Path(os.environ.get("LIORA_MCP_CONFIG", Path.home() / ".config" / "liora-mcp" / "config.json"))
 TITLE = "Liora MCP setup"
+SKILLS_SERVER = "liora-skills"  # géré par install_skills.py
+
+for _stream in (sys.stdout, sys.stderr):  # Windows : les symboles ▶ ✖ ne passent pas en cp1252
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def say(msg: str) -> None:
@@ -127,12 +132,17 @@ def show_server(name: str) -> bool:
 def load_or_create_config(check_only: bool) -> dict:
     step("Configuration de la passerelle")
     if CONFIG_FILE.exists():
-        say(f"Configuration trouvée : {CONFIG_FILE}")
-        return json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        cfg = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+        if any(s["name"] != SKILLS_SERVER for s in cfg["servers"]):
+            say(f"Configuration trouvée : {CONFIG_FILE}")
+            return cfg
+        known = cfg  # seuls les skills sont installés : il manque le serveur de données
+    else:
+        known = {"gateway_url": "", "servers": []}
     if check_only:
-        fail(f"Pas de configuration ({CONFIG_FILE}). Lance le setup sans --check.")
-    say("Premier lancement : deux valeurs à recopier depuis la page interne « Liora MCP ».")
-    gateway = ask("Adresse de la passerelle (ex. https://ai-gateway.exemple.tech) :", "https://")
+        fail(f"Pas de serveur de données configuré ({CONFIG_FILE}). Lance le setup sans --check.")
+    say("Premier lancement : valeurs à recopier depuis la page interne « Liora MCP ».")
+    gateway = known["gateway_url"] or ask("Adresse de la passerelle (ex. https://ai-gateway.exemple.tech) :", "https://")
     server = ask("Nom du serveur MCP sur la passerelle (champ « serveur ») :")
     if not gateway.startswith("https://"):
         fail("L'adresse doit commencer par https://")
@@ -141,7 +151,7 @@ def load_or_create_config(check_only: bool) -> dict:
     cfg = {
         "gateway_url": gateway.rstrip("/"),
         "servers": [{"name": "liora-db", "gateway_server": server,
-                     "description": "Entrepôt de données Nexus (lecture seule)"}],
+                     "description": "Entrepôt de données Nexus (lecture seule)"}, *known["servers"]],
     }
     CONFIG_FILE.parent.mkdir(parents=True, exist_ok=True)
     CONFIG_FILE.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -166,7 +176,7 @@ def main() -> None:
 
     cfg = load_or_create_config(args.check)
     gateway = cfg["gateway_url"].rstrip("/")
-    srv = cfg["servers"][0]
+    srv = next(s for s in cfg["servers"] if s["name"] != SKILLS_SERVER)
     name = args.name or srv["name"]
     server = srv["gateway_server"]
 
