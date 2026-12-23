@@ -5,6 +5,11 @@
       "name": "liora-db",
       "gateway_server": "<nom-du-serveur-sur-la-passerelle>",
       "description": "Entrepôt de données Nexus (lecture seule)"
+    },
+    {
+      "name": "liora-skills",
+      "gateway_server": "<nom-du-serveur-des-skills-sur-la-passerelle>",
+      "description": "Skills officiels (lecture seule)"
     }
   ]
 }
